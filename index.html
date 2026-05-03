@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagrama de flujo - Empaques Brisa</title>
+    <style>
+      :root {
+        --azul: #0f3767;
+        --azul-2: #1e5b9f;
+        --azul-claro: #eef6ff;
+        --verde: #1f7a3a;
+        --verde-claro: #effaf1;
+        --gris: #536271;
+        --fondo: #f5f8fb;
+        --linea: #174f8a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        background: linear-gradient(180deg, #f7fafc 0%, #edf3f8 100%);
+        color: #1b2635;
+      }
+
+      .page {
+        width: min(1180px, 96vw);
+        margin: 32px auto;
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 20px 55px rgba(15, 55, 103, 0.14);
+        overflow: hidden;
+        border: 1px solid rgba(15, 55, 103, 0.1);
+      }
+
+      header {
+        padding: 34px 42px 26px;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(31, 122, 58, 0.16),
+            transparent 32%
+          ),
+          linear-gradient(135deg, #ffffff 0%, #f3f8ff 100%);
+        border-bottom: 5px solid var(--verde);
+        text-align: center;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: #eaf6ee;
+        color: var(--verde);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .tag::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--verde);
+        box-shadow: 0 0 0 4px rgba(31, 122, 58, 0.14);
+      }
+
+      h1 {
+        margin: 0 auto;
+        max-width: 950px;
+        font-size: clamp(26px, 4vw, 44px);
+        line-height: 1.08;
+        color: var(--azul);
+        letter-spacing: -0.04em;
+      }
+
+      .subtitle {
+        margin: 16px auto 0;
+        max-width: 900px;
+        color: var(--gris);
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .content {
+        padding: 28px 28px 36px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 0 0 26px;
+      }
+
+      .info-card {
+        border: 1px solid #dce8f3;
+        background: #fbfdff;
+        border-radius: 16px;
+        padding: 15px 16px;
+      }
+
+      .info-card strong {
+        display: block;
+        color: var(--azul);
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .info-card span {
+        color: #5b6978;
+        font-size: 13.5px;
+        line-height: 1.35;
+      }
+
+      .diagram-wrap {
+        background: #ffffff;
+        border: 1px solid #d8e6f1;
+        border-radius: 22px;
+        padding: 18px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+        overflow: auto;
+      }
+
+      svg {
+        width: 100%;
+        min-width: 1040px;
+        height: auto;
+        display: block;
+        background:
+          linear-gradient(#ffffff, #ffffff),
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(30, 91, 159, 0.06),
+            transparent 28%
+          );
+        border-radius: 16px;
+      }
+
+      .box {
+        fill: var(--azul-claro);
+        stroke: var(--azul-2);
+        stroke-width: 2.4;
+        filter: url(#shadow);
+      }
+
+      .terminal {
+        fill: var(--verde-claro);
+        stroke: var(--verde);
+        stroke-width: 2.6;
+        filter: url(#shadow);
+      }
+
+      .decision {
+        fill: var(--verde-claro);
+        stroke: var(--verde);
+        stroke-width: 2.4;
+        filter: url(#shadow);
+      }
+
+      .line {
+        fill: none;
+        stroke: var(--linea);
+        stroke-width: 2.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrow);
+      }
+
+      .join-line {
+        fill: none;
+        stroke: var(--linea);
+        stroke-width: 2.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .title-text {
+        font-size: 18px;
+        font-weight: 800;
+        fill: var(--azul);
+        dominant-baseline: middle;
+        text-anchor: middle;
+      }
+
+      .small-text {
+        font-size: 15.5px;
+        font-weight: 700;
+        fill: var(--azul);
+        dominant-baseline: middle;
+        text-anchor: middle;
+      }
+
+      .decision-text {
+        font-size: 16px;
+        font-weight: 800;
+        fill: #163d25;
+        dominant-baseline: middle;
+        text-anchor: middle;
+      }
+
+      .bullet-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        fill: var(--azul);
+      }
+
+      .bullet {
+        font-size: 14.2px;
+        font-weight: 650;
+        fill: #24405b;
+      }
+
+      .label {
+        font-size: 16px;
+        font-weight: 900;
+        fill: var(--verde);
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        padding: 17px 20px;
+        border-radius: 16px;
+        background: #f6fbf7;
+        border-left: 5px solid var(--verde);
+        color: #395467;
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 18px;
+        color: #526171;
+        font-size: 13.5px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border-radius: 999px;
+        background: #f6f9fc;
+        border: 1px solid #dbe6ef;
+      }
+
+      .mini {
+        width: 18px;
+        height: 12px;
+        display: inline-block;
+        border-radius: 3px;
+        border: 2px solid var(--azul-2);
+        background: var(--azul-claro);
+      }
+
+      .mini.oval {
+        border-color: var(--verde);
+        background: var(--verde-claro);
+        border-radius: 999px;
+      }
+
+      .mini.diamond {
+        width: 14px;
+        height: 14px;
+        border-color: var(--verde);
+        background: var(--verde-claro);
+        transform: rotate(45deg);
+      }
+
+      @media (max-width: 780px) {
+        .page {
+          margin: 16px auto;
+          border-radius: 16px;
+        }
+        header {
+          padding: 26px 20px 22px;
+        }
+        .content {
+          padding: 18px 14px 26px;
+        }
+        .info-grid {
+          grid-template-columns: 1fr;
+        }
+        .diagram-wrap {
+          padding: 10px;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+        .page {
+          width: 100%;
+          margin: 0;
+          box-shadow: none;
+          border: none;
+        }
+        .diagram-wrap {
+          overflow: visible;
+          border: none;
+          padding: 0;
+        }
+        svg {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div class="tag">Proyecto Integrador 1 · Empaques Brisa</div>
+        <h1>
+          Diagrama de flujo del proceso de cotización y gestión de pedidos del
+          Encargado de Empaques Brisa
+        </h1>
+        <p class="subtitle">
+          Representación del proceso principal del sistema, desde el acceso del
+          encargado hasta la generación de una cotización, su almacenamiento en
+          historial y la posible creación de un pedido.
+        </p>
+      </header>
+
+      <section class="content">
+        <div class="info-grid">
+          <div class="info-card">
+            <strong>Actor principal</strong>
+            <span>Encargado de Empaques Brisa.</span>
+          </div>
+          <div class="info-card">
+            <strong>Módulos considerados</strong>
+            <span
+              >Clientes, Nueva Cotización, Historial de Cotizaciones y
+              Pedidos.</span
+            >
+          </div>
+          <div class="info-card">
+            <strong>Propósito</strong>
+            <span
+              >Reducir errores, organizar información y automatizar el cálculo
+              de cotizaciones.</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="diagram-wrap"
+          aria-label="Diagrama de flujo del sistema de cotización de Empaques Brisa"
+        >
+          <svg
+            viewBox="0 0 1100 1950"
+            role="img"
+            aria-labelledby="svgTitle svgDesc"
+          >
+            <title id="svgTitle">
+              Diagrama de flujo del proceso de cotización y gestión de pedidos
+            </title>
+            <desc id="svgDesc">
+              Flujo del sistema de Empaques Brisa con módulos de clientes,
+              cotización, historial y pedidos.
+            </desc>
+
+            <defs>
+              <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow
+                  dx="0"
+                  dy="3"
+                  stdDeviation="4"
+                  flood-color="#0f3767"
+                  flood-opacity="0.12"
+                />
+              </filter>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="8"
+                markerHeight="8"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#174f8a" />
+              </marker>
+            </defs>
+
+            <!-- Acceso inicial -->
+            <rect
+              class="terminal"
+              x="445"
+              y="30"
+              width="210"
+              height="48"
+              rx="24"
+            />
+            <text class="title-text" x="550" y="54">Inicio</text>
+
+            <path class="line" d="M550 78 L550 105" />
+            <rect class="box" x="380" y="105" width="340" height="46" rx="5" />
+            <text class="small-text" x="550" y="128">Ingresar al sistema</text>
+
+            <path class="line" d="M550 151 L550 178" />
+            <rect class="box" x="380" y="178" width="340" height="46" rx="5" />
+            <text class="small-text" x="550" y="201">
+              Mostrar menú principal
+            </text>
+
+            <path class="line" d="M550 224 L550 251" />
+            <rect class="box" x="380" y="251" width="340" height="46" rx="5" />
+            <text class="small-text" x="550" y="274">Seleccionar módulo</text>
+
+            <path class="line" d="M550 297 L550 324" />
+            <rect class="box" x="380" y="324" width="340" height="46" rx="5" />
+            <text class="small-text" x="550" y="347">Consultar clientes</text>
+
+            <path class="line" d="M550 370 L550 397" />
+            <rect class="box" x="380" y="397" width="340" height="46" rx="5" />
+            <text class="small-text" x="550" y="420">Buscar cliente</text>
+
+            <path class="line" d="M550 443 L550 472" />
+            <polygon
+              class="decision"
+              points="550,472 675,535 550,598 425,535"
+            />
+            <text class="decision-text" x="550" y="526">¿Cliente</text>
+            <text class="decision-text" x="550" y="548">registrado?</text>
+
+            <!-- Decisión de cliente -->
+            <text class="label" x="383" y="506">Sí</text>
+            <path class="line" d="M425 535 L292 535" />
+            <rect class="box" x="90" y="508" width="220" height="54" rx="5" />
+            <text class="small-text" x="200" y="535">Seleccionar cliente</text>
+
+            <text class="label" x="714" y="506">No</text>
+            <path class="line" d="M675 535 L808 535" />
+            <rect class="box" x="790" y="508" width="220" height="54" rx="5" />
+            <text class="small-text" x="900" y="535">Registrar cliente</text>
+            <path class="line" d="M900 562 L900 598" />
+            <rect class="box" x="765" y="598" width="270" height="48" rx="5" />
+            <text class="small-text" x="900" y="622">
+              Guardar datos del cliente
+            </text>
+
+            <!-- Unión de cliente -->
+            <path class="join-line" d="M200 562 L200 695 L550 695" />
+            <path class="join-line" d="M900 646 L900 695 L550 695" />
+            <path class="line" d="M550 695 L550 735" />
+            <rect class="box" x="390" y="735" width="320" height="50" rx="5" />
+            <text class="small-text" x="550" y="760">
+              Generar nueva cotización
+            </text>
+
+            <!-- Captura de datos: recuadro corregido -->
+            <path class="line" d="M550 785 L550 822" />
+            <rect class="box" x="385" y="822" width="330" height="198" rx="8" />
+            <text class="bullet-title" x="415" y="855">
+              Capturar datos del empaque
+            </text>
+            <text class="bullet" x="430" y="886">• Largo</text>
+            <text class="bullet" x="430" y="912">• Ancho</text>
+            <text class="bullet" x="430" y="938">• Alto</text>
+            <text class="bullet" x="430" y="964">• Cantidad</text>
+            <text class="bullet" x="430" y="990">• Material</text>
+            <text class="bullet" x="430" y="1016">• Acabados especiales</text>
+
+            <path class="line" d="M550 1020 L550 1070" />
+            <polygon
+              class="decision"
+              points="550,1070 665,1128 550,1186 435,1128"
+            />
+            <text class="decision-text" x="550" y="1119">¿Datos</text>
+            <text class="decision-text" x="550" y="1141">completos?</text>
+
+            <!-- Decisión de datos -->
+            <text class="label" x="384" y="1100">No</text>
+            <path class="line" d="M435 1128 L340 1128" />
+            <rect class="box" x="95" y="1101" width="260" height="54" rx="5" />
+            <text class="small-text" x="225" y="1128">
+              Mostrar mensaje de error
+            </text>
+            <path class="join-line" d="M225 1101 L225 920 L383 920" />
+            <path class="line" d="M383 920 L385 920" />
+
+            <text class="label" x="703" y="1100">Sí</text>
+            <path class="line" d="M665 1128 L745 1128 L745 1182" />
+            <rect class="box" x="650" y="1182" width="315" height="50" rx="5" />
+            <text class="small-text" x="807" y="1207">
+              Calcular precio automáticamente
+            </text>
+
+            <!-- Cotización -->
+            <path class="line" d="M807 1232 L807 1265 L550 1265" />
+            <rect class="box" x="390" y="1265" width="320" height="50" rx="5" />
+            <text class="small-text" x="550" y="1290">
+              Mostrar cotización generada
+            </text>
+
+            <path class="line" d="M550 1315 L550 1345" />
+            <rect class="box" x="380" y="1345" width="340" height="50" rx="5" />
+            <text class="small-text" x="550" y="1370">
+              Guardar cotización en historial
+            </text>
+
+            <path class="line" d="M550 1395 L550 1432" />
+            <polygon
+              class="decision"
+              points="550,1432 665,1490 550,1548 435,1490"
+            />
+            <text class="decision-text" x="550" y="1481">¿Generar</text>
+            <text class="decision-text" x="550" y="1503">pedido?</text>
+
+            <!-- Rama No pedido -->
+            <text class="label" x="386" y="1462">No</text>
+            <path class="line" d="M435 1490 L335 1490" />
+            <rect class="box" x="80" y="1456" width="270" height="68" rx="5" />
+            <text class="small-text" x="215" y="1480">Consultar historial</text>
+            <text class="small-text" x="215" y="1502">de cotizaciones</text>
+            <path class="line" d="M215 1524 L215 1600" />
+            <rect
+              class="terminal"
+              x="118"
+              y="1600"
+              width="195"
+              height="50"
+              rx="25"
+            />
+            <text class="title-text" x="215" y="1625">Fin</text>
+
+            <!-- Rama Sí pedido -->
+            <text class="label" x="695" y="1462">Sí</text>
+            <path class="line" d="M665 1490 L760 1490 L760 1435" />
+            <rect class="box" x="775" y="1410" width="240" height="50" rx="5" />
+            <text class="small-text" x="895" y="1435">Generar pedido</text>
+
+            <path class="line" d="M895 1460 L895 1488" />
+            <rect class="box" x="775" y="1488" width="240" height="50" rx="5" />
+            <text class="small-text" x="895" y="1513">Registrar pedido</text>
+
+            <path class="line" d="M895 1538 L895 1565" />
+            <rect class="box" x="750" y="1565" width="290" height="50" rx="5" />
+            <text class="small-text" x="895" y="1590">
+              Consultar detalle del pedido
+            </text>
+
+            <path class="line" d="M895 1615 L895 1645" />
+            <rect
+              class="box"
+              x="750"
+              y="1645"
+              width="290"
+              height="132"
+              rx="8"
+            />
+            <text class="bullet-title" x="780" y="1674">
+              Actualizar estado del pedido
+            </text>
+            <text class="bullet" x="795" y="1703">• Recibido</text>
+            <text class="bullet" x="795" y="1728">• En producción</text>
+            <text class="bullet" x="795" y="1753">• Enviado</text>
+            <text class="bullet" x="795" y="1778">• Entregado</text>
+
+            <path class="line" d="M895 1777 L895 1810" />
+            <rect class="box" x="740" y="1810" width="310" height="50" rx="5" />
+            <text class="small-text" x="895" y="1835">
+              Registrar actividad del pedido
+            </text>
+
+            <path class="line" d="M895 1860 L895 1888" />
+            <rect
+              class="terminal"
+              x="795"
+              y="1888"
+              width="200"
+              height="50"
+              rx="25"
+            />
+            <text class="title-text" x="895" y="1913">Fin</text>
+          </svg>
+        </div>
+
+        <div class="legend" aria-label="Leyenda del diagrama">
+          <div class="legend-item">
+            <span class="mini oval"></span> Inicio / Fin
+          </div>
+          <div class="legend-item">
+            <span class="mini"></span> Proceso del sistema
+          </div>
+          <div class="legend-item">
+            <span class="mini diamond"></span> Decisión
+          </div>
+        </div>
+
+        <p class="footer-note">
+          <strong>Nota:</strong> El diagrama se basa en los requisitos y módulos
+          definidos para Empaques Brisa: registro de clientes, generación de
+          cotizaciones, cálculo automático de precio, historial de cotizaciones
+          y gestión de pedidos.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
